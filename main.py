@@ -11,6 +11,9 @@ SENTENCE = (
 )
 
 def main() -> None:
+    # Gate: 1-240 UTF-8 characters, not only whitespace.
+    assert 1 <= len(SENTENCE) <= 240, f"sentence is {len(SENTENCE)} chars"
+    assert SENTENCE.strip() == SENTENCE
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(SENTENCE, encoding="utf-8")
